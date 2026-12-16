@@ -239,3 +239,4 @@ export {
     encodeUint256,
     functionSelector,
 } from './codecs/abi';
+export { toHttpInternalTransactions } from './codecs/http';
