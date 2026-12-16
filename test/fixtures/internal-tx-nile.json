@@ -1,0 +1,159 @@
+{
+  "capturedAt": "2026-12-16T09:53:04.243Z",
+  "node": "grpc.nile.trongrid.io:50051 vs https://nile.trongrid.io",
+  "note": "raw = TransactionExtention.internal_transactions from gRPC TriggerConstantContract (bytes as {$bytes}); http = internal_transactions from /wallet/triggerconstantcontract with the same body. hash depends on the per-call txID, so it differs between the two calls.",
+  "cases": {
+    "call_value_transfer": {
+      "sourceTx": "283f2ab649d3440262e7e4885af21cbb6220aa04bffa5017ebf7b24553f390ae",
+      "body": {
+        "owner_address": "4107dd28a59b57ce72b0ba2874a94beff77f9b69e6",
+        "contract_address": "4177c3cc8c998d5575cf12e15743b4ad3139139656",
+        "data": "1cc2c911000000000000000000000000ee4296845e85afd540eb2ba9d6c30f2c4ebcc5f20000000000000000000000000000000000000000000000055005f0c614480000",
+        "call_value": 13274
+      },
+      "raw": [
+        {
+          "callValueInfo": [
+            {
+              "callValue": "0",
+              "tokenId": ""
+            }
+          ],
+          "hash": {
+            "$bytes": "db96daeaa21bc1f55dd9901b006db1e1f82005f0c6380d3587011a02da806f9d"
+          },
+          "caller_address": {
+            "$bytes": "4177c3cc8c998d5575cf12e15743b4ad3139139656"
+          },
+          "transferTo_address": {
+            "$bytes": "4177c3cc8c998d5575cf12e15743b4ad3139139656"
+          },
+          "note": {
+            "$bytes": "63616c6c"
+          },
+          "rejected": false,
+          "extra": ""
+        },
+        {
+          "callValueInfo": [
+            {
+              "callValue": "0",
+              "tokenId": ""
+            }
+          ],
+          "hash": {
+            "$bytes": "d1eb8671e287a7722808725d212b7bb3f4868e4eec065224af38d8188732f885"
+          },
+          "caller_address": {
+            "$bytes": "4177c3cc8c998d5575cf12e15743b4ad3139139656"
+          },
+          "transferTo_address": {
+            "$bytes": "41ee4296845e85afd540eb2ba9d6c30f2c4ebcc5f2"
+          },
+          "note": {
+            "$bytes": "63616c6c"
+          },
+          "rejected": false,
+          "extra": ""
+        },
+        {
+          "callValueInfo": [
+            {
+              "callValue": "10000",
+              "tokenId": ""
+            }
+          ],
+          "hash": {
+            "$bytes": "d16d2a014210883630f4262f67d48921434e7888e37d37027bff395317e3b841"
+          },
+          "caller_address": {
+            "$bytes": "4177c3cc8c998d5575cf12e15743b4ad3139139656"
+          },
+          "transferTo_address": {
+            "$bytes": "4107ef8254ba28553390a43d0cb1411a6183ced198"
+          },
+          "note": {
+            "$bytes": "63616c6c"
+          },
+          "rejected": false,
+          "extra": ""
+        }
+      ],
+      "http": [
+        {
+          "hash": "4b8d51a71adb723ad9b5c50cefddf1f3357764146935cb30136e285854b13dd7",
+          "caller_address": "4177c3cc8c998d5575cf12e15743b4ad3139139656",
+          "transferTo_address": "4177c3cc8c998d5575cf12e15743b4ad3139139656",
+          "callValueInfo": [
+            {}
+          ],
+          "note": "63616c6c"
+        },
+        {
+          "hash": "b056c109048d1e38bfa94c3c29e4ac926bcec17996e0df4009a052838b183a3a",
+          "caller_address": "4177c3cc8c998d5575cf12e15743b4ad3139139656",
+          "transferTo_address": "41ee4296845e85afd540eb2ba9d6c30f2c4ebcc5f2",
+          "callValueInfo": [
+            {}
+          ],
+          "note": "63616c6c"
+        },
+        {
+          "hash": "4dc69fad109926a5114c88e6148c3ce7b871d77c9b3d6953a50116f7be1cedcb",
+          "caller_address": "4177c3cc8c998d5575cf12e15743b4ad3139139656",
+          "transferTo_address": "4107ef8254ba28553390a43d0cb1411a6183ced198",
+          "callValueInfo": [
+            {
+              "callValue": 10000
+            }
+          ],
+          "note": "63616c6c"
+        }
+      ]
+    },
+    "reverted_rejected": {
+      "sourceTx": "b50357554f896f117a6aba44fbebda3f32b14ed9da618733ac9d7c060baf337b",
+      "body": {
+        "owner_address": "41df23a6e1334f87b0ce57382e4cd7d196c4142fd7",
+        "contract_address": "41d35cb5260fed9ce13a16e9f93a4c142bd4314310",
+        "data": "fff6cae9"
+      },
+      "raw": [
+        {
+          "callValueInfo": [
+            {
+              "callValue": "0",
+              "tokenId": ""
+            }
+          ],
+          "hash": {
+            "$bytes": "60998dacaeef3ff29d1fd341550d98cbdea586396e91b6884352eb5b7e250d90"
+          },
+          "caller_address": {
+            "$bytes": "41d35cb5260fed9ce13a16e9f93a4c142bd4314310"
+          },
+          "transferTo_address": {
+            "$bytes": "41d35cb5260fed9ce13a16e9f93a4c142bd4314310"
+          },
+          "note": {
+            "$bytes": "63616c6c"
+          },
+          "rejected": true,
+          "extra": ""
+        }
+      ],
+      "http": [
+        {
+          "hash": "f621b496969dd4609c3eecde6ae6008160ad34d8c22b103aeeac097fb9977583",
+          "caller_address": "41d35cb5260fed9ce13a16e9f93a4c142bd4314310",
+          "transferTo_address": "41d35cb5260fed9ce13a16e9f93a4c142bd4314310",
+          "callValueInfo": [
+            {}
+          ],
+          "note": "63616c6c",
+          "rejected": true
+        }
+      ]
+    }
+  }
+}

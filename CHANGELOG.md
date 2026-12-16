@@ -5,6 +5,24 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.0] - 2026-12-16
+
+### Added
+
+- `toHttpInternalTransactions(list)`: converts raw gRPC `internal_transactions` into the
+  exact JSON java-tron's HTTP `/wallet/triggerconstantcontract` returns for the same
+  call (`visible: false`): `hash`, `caller_address`, `transferTo_address` and `note` as
+  lowercase hex, `callValueInfo[].callValue` as a number, `tokenId` and `extra` as
+  strings, and proto default values left out (`callValueInfo: [{}]` for a zero-value
+  call, `rejected` only when `true`). Unknown fields, non-bytes values and an int64
+  beyond `Number.MAX_SAFE_INTEGER` throw a `TypeError` instead of being guessed, so a
+  caller can fall back to HTTP.
+- Golden test against Nile: `test/fixtures/internal-tx-nile.json` holds the gRPC and
+  HTTP answers for two read-only calls (a TRX transfer with `callValue`, and a reverted
+  call with `rejected: true`); `scripts/capture-internal-tx-golden.ts` re-captures it.
+  `hash` depends on each call's own txID, so the test checks it as 32-byte hex taken
+  from the gRPC bytes rather than equal to the HTTP value.
+
 ## [3.0.3] - 2026-11-18
 
 ### Fixed

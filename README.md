@@ -278,6 +278,8 @@ import {
   // ABI / hex
   encodeFunctionData, encodeAddressParam, decodeUint256, functionSelector,
   stripHexPrefix, hexToBytesSafe,
+  // java-tron HTTP JSON
+  toHttpInternalTransactions,
 } from 'tron-grpc';
 
 trxToSun('1.5');              // 1500000n
@@ -296,6 +298,15 @@ const { privateKey, address } = fromMnemonic(mnemonic, "m/44'/195'/0'/0/0");
 `@noble/hashes` / `@noble/curves` (also exported as `mnemonicToSeed` and
 `derivePrivateKey`), and checked against the standards' test vectors. It does not
 validate the words against a wordlist or checksum — only the word count.
+
+`toHttpInternalTransactions(raw.internal_transactions)` turns the raw gRPC list from
+`client.request('TriggerConstantContract', …)` (or `GetTransactionInfoById`) into the
+JSON java-tron's HTTP API returns for the same call: bytes as hex, `callValue` as a
+number, default values left out (`callValueInfo: [{}]` for a zero-value call,
+`rejected` only when true). It throws on any field it cannot reproduce exactly, so a
+caller can fall back to HTTP. `test/fixtures/internal-tx-nile.json` holds the Nile
+gRPC and HTTP answers it is checked against; refresh it with
+`npx tsx scripts/capture-internal-tx-golden.ts > test/fixtures/internal-tx-nile.json`.
 
 ---
 

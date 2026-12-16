@@ -716,3 +716,62 @@ test('bip32: private derivation matches BIP-32 test vectors 1 and 2', () => {
     assert.throws(() => derive(seed1, 'm/x'), /invalid child index/);
     assert.throws(() => derive('00', 'm'), /seed length/);
 });
+
+const internalTxGolden = JSON.parse(readFileSync(new URL('./fixtures/internal-tx-nile.json', import.meta.url), 'utf8'));
+const reviveBytes = v => v && typeof v === 'object'
+    ? ('$bytes' in v ? Buffer.from(v.$bytes, 'hex') : Array.isArray(v) ? v.map(reviveBytes) : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, reviveBytes(x)])))
+    : v;
+const withoutHash = list => list.map(({ hash, ...rest }) => rest);
+const rawInternalTx = over => ({
+    hash: Buffer.alloc(32, 1),
+    caller_address: Buffer.from(USDT_HEX, 'hex'),
+    transferTo_address: Buffer.from(USDT_HEX, 'hex'),
+    callValueInfo: [{ callValue: '0', tokenId: '' }],
+    note: Buffer.from('call'),
+    rejected: false,
+    extra: '',
+    ...over,
+});
+
+test('internal_transactions: gRPC -> java-tron HTTP JSON matches the Nile golden', () => {
+    const cases = Object.entries(internalTxGolden.cases);
+    assert.deepEqual(cases.map(([name]) => name).sort(), ['call_value_transfer', 'reverted_rejected']);
+    for (const [name, c] of cases) {
+        const out = lib.toHttpInternalTransactions(reviveBytes(c.raw));
+        assert.ok(c.http.length > 0, name);
+        assert.deepEqual(withoutHash(out), withoutHash(c.http), name);
+        out.forEach((tx, i) => {
+            assert.match(tx.hash, /^[0-9a-f]{64}$/, name);
+            assert.equal(tx.hash, Buffer.from(c.raw[i].hash.$bytes, 'hex').toString('hex'), name);
+        });
+    }
+});
+
+test('internal_transactions: proto defaults are dropped the way java-tron HTTP drops them', () => {
+    assert.deepEqual(lib.toHttpInternalTransactions([]), []);
+    assert.deepEqual(lib.toHttpInternalTransactions(undefined), []);
+    assert.deepEqual(
+        lib.toHttpInternalTransactions([rawInternalTx({ hash: new Uint8Array(0), note: new Uint8Array(0), callValueInfo: [] })]),
+        [{ caller_address: USDT_HEX, transferTo_address: USDT_HEX }],
+    );
+    assert.deepEqual(
+        lib.toHttpInternalTransactions([rawInternalTx({ callValueInfo: [{ callValue: '7', tokenId: '1000001' }], rejected: true, extra: '{"x":1}' })])[0],
+        {
+            hash: '01'.repeat(32),
+            caller_address: USDT_HEX,
+            transferTo_address: USDT_HEX,
+            callValueInfo: [{ callValue: 7, tokenId: '1000001' }],
+            note: '63616c6c',
+            rejected: true,
+            extra: '{"x":1}',
+        },
+    );
+});
+
+test('internal_transactions: input it cannot reproduce exactly throws instead of guessing', () => {
+    assert.throws(() => lib.toHttpInternalTransactions([rawInternalTx({ unknown_field: 1 })]), /unknown_field/);
+    assert.throws(() => lib.toHttpInternalTransactions([rawInternalTx({ callValueInfo: [{ callValue: '9007199254740993', tokenId: '' }] })]), /callValue/);
+    assert.throws(() => lib.toHttpInternalTransactions([rawInternalTx({ caller_address: USDT })]), /caller_address/);
+    assert.throws(() => lib.toHttpInternalTransactions([rawInternalTx({ callValueInfo: [{ callValue: '1', tokenId: '', other: 2 }] })]), /other/);
+    assert.throws(() => lib.toHttpInternalTransactions('nope'), /array/);
+});
